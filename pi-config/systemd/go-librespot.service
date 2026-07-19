@@ -1,0 +1,16 @@
+[Unit]
+Description=go-librespot (Spotify Connect)
+Wants=network-online.target
+After=network.target sound.target
+
+[Service]
+Type=simple
+Environment=HOME=/root
+ExecStart=/opt/go-librespot/go-librespot --config_dir /root/.config/go-librespot
+WorkingDirectory=/opt/go-librespot
+StandardOutput=journal
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+device_name: HiFi-Pi
+device_type: speaker
+audio_backend: alsa
+audio_device: default
+mixer_device: hw:0
+mixer_control_name: Softvol
+bitrate: 320
+initial_volume: 50
+normalisation_disabled: true
+zeroconf_enabled: true
+zeroconf_backend: builtin
+log_level: info
