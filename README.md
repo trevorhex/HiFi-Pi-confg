@@ -29,8 +29,31 @@ secondary source of flakiness (see `wifi-powersave-off.service`).
 
 Replaced `vollibrespot` with actively-maintained
 [`go-librespot`](https://github.com/devgianlu/go-librespot), same ALSA
-mixer config and device name. Old service stopped but left installed as a
-fallback.
+mixer config and device name.
+
+**Gotcha (Nov 2026):** the old `spotify.service` was originally only *stopped*,
+not disabled, so a reboot brought vollibrespot back. Both clients then
+advertised as "HiFi-Pi" and Spotify would pick one at random, so connecting
+took several tries while vollibrespot crash-looped. It is now **masked**
+(`systemctl mask spotify.service`), which also stops HiFiBerryOS from
+re-enabling it. To undo: `systemctl unmask spotify.service`.
+
+## Upgrading go-librespot
+
+HiFiBerryOS itself (build 20230404) is unmaintained and gets no updates, so
+go-librespot is the only part worth keeping current. Use the
+`go-librespot_linux_armv6.tar.gz` asset from GitHub releases. `scp` hangs
+against this Pi, so download on the Pi itself:
+
+```sh
+cd /tmp && curl -sSLO https://github.com/devgianlu/go-librespot/releases/download/vX.Y.Z/go-librespot_linux_armv6.tar.gz
+tar xzf go-librespot_linux_armv6.tar.gz
+cp -p /opt/go-librespot/go-librespot /opt/go-librespot/go-librespot.prev
+systemctl stop go-librespot && cp go-librespot /opt/go-librespot/ && systemctl start go-librespot
+journalctl -u go-librespot -n 20   # look for "running go-librespot X.Y.Z"
+```
+
+The `libasound.so.2: no version information available` warning is harmless.
 
 ## Files
 
